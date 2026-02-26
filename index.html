@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Detox | Awareness Program</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Font Awesome CDN (Add inside <head> if not added) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --primary:#2c3e50;
+ --secondary:#1abc9c;
+ --accent:#e67e22;
+ --bg:#f4f6f8;
+ --text:#333;
+}
+
+/* NAV */
+nav{
+ position:sticky;top:0;z-index:1000;
+ background:var(--primary);
+ text-align:center;
+}
+nav a{
+ color:#fff;
+ padding:15px 18px;
+ display:inline-block;
+ text-decoration:none;
+ cursor:pointer;
+}
+nav a.active, nav a:hover{background:var(--secondary)}
+
+/* HERO */
+header{
+ position:relative;
+ height:40vh;
+ color:#fff;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ overflow:hidden;
+}
+
+/* Background Image Layer */
+header::before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ background:
+ linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+ url("https://images.unsplash.com/photo-1498050108023-c5249f4df085");
+ background-size:cover;
+ background-position:center;
+ z-index:-1;
+
+ /* Slow cinematic zoom */
+ animation:slowZoom 15s ease-in-out infinite alternate;
+}
+
+/* Zoom Animation */
+@keyframes slowZoom{
+ from{transform:scale(1);}
+ to{transform:scale(1.08);}
+}
+
+/* Title */
+header h1{
+ font-size:3.2rem;
+ font-weight:600;
+ letter-spacing:2px;
+ animation:fadeDown 1s ease forwards;
+}
+
+/* Subtitle */
+header p{
+ font-size:1.2rem;
+ margin-top:12px;
+ opacity:0;
+ animation:fadeUp 1.2s ease forwards;
+ animation-delay:0.5s;
+}
+
+/* Text Animations */
+@keyframes fadeDown{
+ from{opacity:0; transform:translateY(-30px);}
+ to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+ from{opacity:0; transform:translateY(30px);}
+ to{opacity:1; transform:translateY(0);}
+}/* SECTIONS */
+section{
+ max-width:1100px;
+ margin:auto;
+ padding:70px 20px;
+ display:none;
+}
+section.active{display:block}
+h2{text-align:center;color:var(--primary);margin-bottom:30px}
+
+/* INFO BLOCK */
+.info-block{
+ display:flex;
+ gap:30px;
+ align-items:center;
+ flex-wrap:wrap;
+ margin-bottom:60px;
+}
+.info-text{flex:1;min-width:280px}
+.info-img{flex:1;min-width:280px;text-align:center}
+.info-img img{
+ width:100%;
+ max-width:420px;
+ border-radius:14px;
+ box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+
+/* CARDS */
+.cards{display:flex;gap:20px;flex-wrap:wrap}
+.card{
+ padding:25px;
+ border-radius:10px;
+ flex:1;
+ min-width:250px;
+ text-align:center;
+ box-shadow:0 8px 18px rgba(0,0,0,.1);
+}
+
+/* FOOTER */
+footer{
+ background:var(--primary);
+ color:#fff;
+ text-align:center;
+ padding:30px;
+ margin-top:60px;
+}
+
+/* Preserve home section height */
+#home-content{
+ min-height:300px; /* preserve space so layout doesn't jump */
+}
+
+
+.faq-box {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.faq-item {
+  margin-bottom: 15px;
+}
+
+.faq-item h4 {
+  margin: 0 0 5px;
+}
+
+/* Chat Button */
+.chat-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #66bb6a;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Chat Box */
+.chat-box {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  padding: 10px;
+}
+
+.chat-title {
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat-area {
+  height: 150px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+
+.send-btn {
+  width: 100%;
+  padding: 8px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #f9fbe7;
+  margin: 0;
+  padding: 20px;
+}
+
+.faq-box {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.faq-item {
+  margin-bottom: 15px;
+}
+
+.faq-item h4 {
+  margin: 0 0 5px;
+}
+
+/* Chat Button */
+.chat-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #66bb6a;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Chat Box */
+.chat-box {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  padding: 10px;
+}
+
+.chat-title {
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat-area {
+  height: 150px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+
+.send-btn {
+  width: 100%;
+  padding: 8px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+/* Hide content initially */
+.mediaContent {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  z-index: 1000;
+  width: 80%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  transition: 0.4s ease;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.mediaContent.active {
+  display: flex;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#mediaHeader {
+  cursor: pointer;
+}
+
+#mediaHeader h2 {
+  font-size: 32px;
+  text-align: center;
+  animation: fadeSlide 1s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* 3 images per row */
+#media > div:nth-child(2) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Each card width */
+#media .card {
+  width: 30%;              /* 3 per row */
+  max-width: 320px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Image size same */
+#media .card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.4s ease;
+}
+
+/* Hover panna pop effect */
+#media .card:hover {
+  transform: scale(1.06);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+#media .card:hover img {
+  transform: scale(1.1);
+}
+
+/* Section load aagumbothu smooth pop */
+#media {
+  animation: sectionPop 0.8s ease forwards;
+  transform: scale(0.95);
+  opacity: 0;
+}
+
+@keyframes sectionPop {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* Force pop animation */
+.gallery .card {
+  width:30%;
+  max-width:300px;
+  opacity:0 !important;
+  transform:scale(0.7) !important;
+  animation: popIn 0.8s ease forwards !important;
+}
+
+/* One by one effect */
+.gallery .card:nth-child(1){ animation-delay:0.1s; }
+.gallery .card:nth-child(2){ animation-delay:0.2s; }
+.gallery .card:nth-child(3){ animation-delay:0.3s; }
+.gallery .card:nth-child(4){ animation-delay:0.4s; }
+.gallery .card:nth-child(5){ animation-delay:0.5s; }
+.gallery .card:nth-child(6){ animation-delay:0.6s; }
+
+@keyframes popIn {
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* Hover strong pop */
+.gallery .card:hover{
+  transform:scale(1.1) !important;
+  box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  transition:0.3s ease;
+}
+
+.gallery img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:15px;
+}
+.poster-section {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.main-heading {
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.slider-container {
+  position: relative;
+  width: 500px;          /* FIXED WIDTH */
+  height: 350px;         /* FIXED HEIGHT */
+  margin: auto;
+  display: flex;
+  align-items: center;
+}
+
+.slider {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+}
+
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slides img {
+  width: 500px;          /* SAME WIDTH */
+  height: 350px;         /* SAME HEIGHT */
+  object-fit: contain;   /* IMAGE CUT ஆகாது */
+  flex-shrink: 0;
+  background: #f5f5f5;
+}
+
+/* Arrow Style */
+.arrow {
+  position: absolute;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.left { left: -60px; }
+.right { right: -60px; }
+
+.arrow:hover {
+  background: #ff9800;
+}
+.video-section {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.video-section h2 {
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.video-card {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+}
+
+.video-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Play Button */
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background: rgba(255,0,0,0.9);
+  border-radius: 50%;
+}
+
+.play-btn::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 22px;
+  border-left: 24px solid white;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+}
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-attachment: fixed;
+  color: #ffffff;
+}
+section{
+  background: transparent !important;
+}
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+/* Layout */
+.info-block{
+  margin:60px auto;
+  padding:30px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border:1px solid rgba(255,255,255,0.15);
+  max-width:1100px;
+  opacity:0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+/* ===== PREMIUM INFO BLOCK ===== */
+
+.info-block{
+  margin:70px auto;
+  padding:35px;
+  border-radius:25px;
+  max-width:1100px;
+  position:relative;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+
+  opacity:0;
+  transform: translateY(60px);
+  transition: all 0.9s ease;
+
+  overflow:hidden;
+}
+
+/* Animated Gradient Border */
+.info-block::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:2px;
+  border-radius:25px;
+  background: linear-gradient(45deg,#00f5d4,#00bbf9,#9b5de5,#00f5d4);
+  background-size:300% 300%;
+  animation: borderMove 6s linear infinite;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+@keyframes borderMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Hover Lift */
+.info-block:hover{
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+/* Flex layout */
+.info-flex{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:50px;
+}
+
+.info-flex.reverse{
+  flex-direction:row-reverse;
+}
+
+.info-img img{
+  width:100%;
+  max-width:350px;
+  border-radius:20px;
+  transition:0.5s ease;
+}
+
+.info-img img:hover{
+  transform:scale(1.05);
+}
+
+/* Animated Title */
+.block-title{
+  font-size:26px;
+  margin-bottom:25px;
+  background: linear-gradient(90deg,#00f5d4,#00bbf9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+/* Reveal Active */
+.info-block.active{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* Floating subtle animation */
+.info-block.active{
+  animation: floatCard 6s ease-in-out infinite alternate;
+}
+
+@keyframes floatCard{
+  from{transform: translateY(0px);}
+  to{transform: translateY(-8px);}
+}
+/* ===== PREMIUM RESEARCH TITLE ===== */
+
+.research-title{
+  font-size:42px;
+  text-align:center;
+  margin-top:40px;
+  background: linear-gradient(90deg,#00f5d4,#00bbf9,#00f5d4);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: shine 4s linear infinite;
+  letter-spacing:2px;
+}
+
+@keyframes shine{
+  0%{ background-position:0% center; }
+  100%{ background-position:200% center; }
+}
+#research{
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color:white;
+}
+/* Default hidden */
+#research .card{
+  opacity:0;
+  transform:scale(0.8);
+}
+
+/* When section active */
+#research.active .card{
+  animation:researchPop 0.8s ease forwards;
+}
+
+#research.active .card:nth-child(1){ animation-delay:0.2s; }
+#research.active .card:nth-child(2){ animation-delay:0.4s; }
+#research.active .card:nth-child(3){ animation-delay:0.6s; }
+#research.active .card:nth-child(4){ animation-delay:0.8s; }
+
+@keyframes researchPop{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+/* ===== Animated Border ===== */
+
+#research .card{
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background: #ffffff10;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+#research .card::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 15px;
+  padding: 2px;
+  background: linear-gradient(45deg,#00f5ff,#00ff88,#00f5ff);
+  background-size: 300% 300%;
+  animation: borderMove 4s linear infinite;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+@keyframes borderMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}#research .grid{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}#research h2,
+#research h3{
+  animation: textPop 1s ease forwards;
+  opacity:0;
+}
+
+@keyframes textPop{
+  0%{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+#research h2{
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 5px #00f5ff; }
+  to{ text-shadow:0 0 20px #00ff88; }
+}/* ===== Research Text Animation ===== */
+
+#research h3,
+#research p,
+#research a {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeSlide 1s ease forwards;
+}
+
+/* Delay effect for smooth sequence */
+#research h3 { animation-delay: 0.2s; }
+#research p { animation-delay: 0.4s; }
+#research a { animation-delay: 0.6s; }
+
+@keyframes fadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===== Animated Gradient Text ===== */
+
+#media h2,
+#media .main-heading,
+.video-section h2{
+  font-size:32px;
+  font-weight:bold;
+  
+  background: linear-gradient(270deg, #16a34a, #00f5ff, #dc2626, #16a34a);
+  background-size:600% 600%;
+  
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  
+  animation: gradientMove 6s ease infinite;
+}
+
+/* Smooth Color Flow */
+@keyframes gradientMove{
+  0%{ background-position:0% 50%; }
+  50%{ background-position:100% 50%; }
+  100%{ background-position:0% 50%; }
+}
+/* ===== FAQ FIX ===== */
+
+#chatbot .faq-box{
+  background:#f8f9fa;
+  color:#222;   /* Dark text */
+  padding:50px;
+  border-radius:20px;
+}
+
+#chatbot h2{
+  color:#16a34a;  /* Green heading */
+}
+
+.faq-item h4{
+  color:#1f2937;   /* Dark question */
+}
+
+.faq-item p{
+  color:#374151;   /* Slight grey answer */
+}
+/* CHAT WINDOW FIX */
+.chat-box{
+  position:fixed;
+  bottom:100px;
+  right:30px;
+  width:300px;
+  background:#ffffff;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  padding:15px;
+  display:none;
+  z-index:9999;
+  color:#222;
+}
+
+.chat-title{
+  font-weight:bold;
+  margin-bottom:10px;
+  color:#16a34a;
+}
+
+.chat-area{
+  height:200px;
+  overflow-y:auto;
+  background:#f3f4f6;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:10px;
+  font-size:14px;
+  color:#222;
+}
+
+.chat-input{
+  width:100%;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin-bottom:8px;
+}
+#resources{
+  color:#222 !important;
+}
+
+#resources h2{
+  background: linear-gradient(90deg,#0d47a1,#1976d2);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-size:38px;
+  font-weight:800;
+}
+.send-btn{
+  width:100%;
+  padding:8px;
+  border:none;
+  border-radius:8px;
+  background:#16a34a;
+  color:white;
+  cursor:pointer;
+}
+#forum h2{
+  font-size:40px;
+  font-weight:900;
+  text-align:center;
+  background: linear-gradient(270deg,#ff00cc,#3333ff,#ff00cc);
+  background-size:300% 300%;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation: gradientMove 4s ease infinite;
+}
+
+/* Animation */
+@keyframes gradientMove{
+  0%{ background-position:0% 50%; }
+  50%{ background-position:100% 50%; }
+  100%{ background-position:0% 50%; }
+}/* Survey Section Heading */
+#survey h2{
+  background: linear-gradient(90deg,#00897b,#00acc1);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-size:38px;
+  font-weight:800;
+  text-align:center;
+}
+/* CONTACT CARD WITH ANIMATED BORDER */
+#contact .card{
+  position: relative;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  animation: popUp 0.8s ease forwards;
+  transform: scale(0.8);
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* POP EFFECT */
+@keyframes popUp{
+  to{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 🔥 Animated Gradient Border */
+#contact .card::before{
+  content: "";
+  position: absolute;
+  inset: -3px;   /* border thickness */
+  border-radius: 22px;
+  background: linear-gradient(270deg,#00f5ff,#ff00cc,#00ff88,#00f5ff);
+  background-size: 400% 400%;
+  animation: borderMove 6s linear infinite;
+  z-index: -1;
+}
+
+/* Border Animation */
+@keyframes borderMove{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+/* Text Visibility Fix */
+#contact h2{
+  font-size:28px;
+  font-weight:800;
+  color:#0f172a;
+}
+
+#contact p{
+  color:#1f2937;
+}
+
+#contact a{
+  color:#1565c0;
+  font-weight:600;
+  text-decoration:none;
+}/* ===== SECTION POP ANIMATION ===== */
+
+.pop-section{
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: all 0.8s ease;
+}
+
+/* When visible */
+.pop-section.active{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.steps-guide-img{
+  width:60%;
+  max-width:500px;
+  border-radius:20px;
+}/* ===== GLASS EFFECT BACKGROUND ===== */
+
+.steps-image-box{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px;
+  border-radius:25px;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+
+  transition:0.4s;
+}
+
+.steps-image-box:hover{
+  transform: scale(1.03);
+}
+</style>
+</head>
+
+
+<body>
+<header>
+ <h1>Digital Detox</h1>
+ <p>Awareness Program on Managing Digital Addiction</p>
+
+</header>
+
+
+<!-- NAV -->
+<nav id="navbar">
+    <a data-target="home-section" class="active">Home</a>
+    <a data-target="research">Research</a>
+    <a data-target="awareness">Awareness</a>
+    <a data-target="survey">Survey</a>
+    <a data-target="media">Media</a>
+    <a data-target="chatbot">Chatbot</a>
+    <a data-target="forum">Community</a>
+    <a data-target="resources">Resources</a>
+    <a data-target="contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home-section" class="active">
+
+ <div id="home-content">
+
+  <!-- INTRO -->
+  <div class="info-block reveal">
+    <h3 class="block-title">Introduction</h3>
+    <div class="info-flex">
+      <div class="info-text">
+        <p>
+         Digital addiction refers to excessive use of smartphones, social media,
+         and digital devices which affects mental health, sleep, and productivity.
+        </p>
+      </div>
+      <div class="info-img">
+        <img src="https://tse1.mm.bing.net/th/id/OIP._gZ9TqTpeVr3fA7Rm7S12wHaEO?pid=Api&P=0&h=180">
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJECTIVES -->
+  <div class="info-block reveal">
+    <h3 class="block-title">Objectives</h3>
+    <div class="info-flex reverse">
+      <div class="info-img">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.bsoBTxSU6v42LUZxMoP2QQHaEK?pid=Api&P=0&h=180">
+      </div>
+      <div class="info-text">
+        <ul>
+          <li>Create awareness about digital addiction</li>
+          <li>Encourage healthy screen habits</li>
+          <li>Improve mental and physical well-being</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCOPE -->
+  <div class="info-block reveal">
+    <h3 class="block-title">Scope</h3>
+    <div class="info-flex">
+      <div class="info-text">
+        <p>
+         Targets students, professionals, parents, and educators.
+         Focuses on mobile addiction, gaming, and social media dependency.
+        </p>
+      </div>
+      <div class="info-img">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.6HORdh1X-UTtNSvhE7OAyAHaEK?pid=Api&P=0&h=180">
+      </div>
+    </div>
+  </div>
+
+ </div>
+
+</section>
+<section id="research">
+<h1 class="research-title">Digital Detox Insights</h1>
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+    <i class="fas fa-chart-bar icon"></i>
+    <h3>Abstract</h3>
+
+    <ul style="text-align:left; padding-left:20px; line-height:1.8; font-size:15px;">
+        <li>Digital detox refers to reducing or eliminating screen time for mental well-being.</li>
+        <li>Taking breaks from digital devices improves focus, sleep quality, and mood.</li>
+        <li>The study involved surveys and interviews with 50 participants across various age groups.</li>
+        <li>Participants used strategies like scheduled offline hours, device-free zones, and mindfulness activities.</li>
+    </ul>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+    <i class="fas fa-chart-line icon"></i>
+    <h3> Graphs</h3>
+    <img src="chart.png" style="width:100%; border-radius:10px;">
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="300">
+    <i class="fas fa-lightbulb icon"></i>
+    <h3>Key Insights</h3>
+    <ul style="text-align:left; padding-left:20px; line-height:1.6; font-size:15px;">
+        <li>Reducing screen time improves concentration and productivity.</li>
+        <li>Regular digital breaks reduce stress and anxiety levels.</li>
+        <li>Offline hobbies and physical activity enhance mental clarity.</li>
+        <li>Structured digital detox routines can boost overall well-being.</li>
+    </ul>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <i class="fas fa-file-pdf icon"></i>
+        <h3>Digital Detox Guide (PDF)</h3>
+
+        <iframe 
+            src="cep pdf.pdf"
+            width="100%" 
+            height="500"
+            style="border:none; border-radius:12px;">
+        </iframe>
+    </div>
+</div>
+</section>
+
+
+<!-- TAB NO.3 : Awareness Tips -->
+<section id="awareness">
+
+
+<!-- ================= DO's & DON'Ts ================= -->
+
+
+
+
+<div class="detox-wrapper">
+
+<h2 class="detox-heading">
+  <img src="https://cdn-icons-png.flaticon.com/512/2909/2909762.png" width="40">
+  Digital Detox Guide
+</h2>
+
+<div class="detox-grid">
+
+  <!-- DO CARD -->
+  <div class="detox-box do-box">
+
+    <div class="logo-title">
+      <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" width="50">
+      <h3>DO’s</h3>
+    </div>
+
+    <ul>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" width="20"> Set daily screen time limits.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/921/921347.png" width="20"> Spend time with family without devices.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="20"> Engage in offline hobbies.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/1827/1827392.png" width="20"> Keep phone away before bedtime.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" width="20"> Schedule digital-free hours daily.</li>
+    </ul>
+
+  </div>
+
+  <!-- DON'T CARD -->
+  <div class="detox-box dont-box">
+
+    <div class="logo-title">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" width="50">
+      <h3>DON’Ts</h3>
+    </div>
+
+    <ul>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/565/565547.png" width="20"> Don’t scroll social media for long hours.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" width="20"> Don’t check phone after waking up.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" width="20"> Don’t use devices during meals.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" width="20"> Don’t stay online late at night.</li>
+      <li><img src="https://cdn-icons-png.flaticon.com/512/888/888879.png" width="20"> Don’t depend fully on digital entertainment.</li>
+    </ul>
+
+  </div>
+
+</div>
+</div>
+
+<style>
+
+.detox-wrapper{
+  margin-top:60px;
+  padding:80px 20px;
+  background: linear-gradient(135deg, #d4fc79, #96e6a1);
+  border-radius:30px;
+  text-align:center;
+}
+/* ===== DO BOX - GREEN ===== */
+.do-box{
+  background: #ecfdf5;
+  border: 3px solid #16a34a;
+}
+
+.do-box h3{
+  color:#16a34a;
+}
+
+.do-box li{
+  color:#065f46;
+}
+
+/* ===== DON'T BOX - RED ===== */
+.dont-box{
+  background: #fef2f2;
+  border: 3px solid #dc2626;
+}
+
+.dont-box h3{
+  color:#dc2626;
+}
+
+.dont-box li{
+  color:#7f1d1d;
+}
+/* ===== GRID SMALLER & CLEAN ===== */
+.detox-grid{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* ===== SMALLER UNIQUE CARD ===== */
+.detox-box{
+  flex:1;
+  max-width:380px;   /* size kammi */
+  padding:25px;      /* padding kammi */
+  border-radius:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.12);
+  transition:0.4s;
+
+  opacity:0;
+  transform:scale(0.8);
+  animation: popBox 0.6s ease forwards;
+}
+
+/* ONE BY ONE POP */
+.do-box{ animation-delay:0.3s; }
+.dont-box{ animation-delay:0.8s; }
+
+@keyframes popBox{
+  0%{
+    opacity:0;
+    transform:scale(0.8);
+  }
+  70%{
+    transform:scale(1.05);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* UNIQUE HOVER */
+.detox-box:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+</style>
+<!-- 🔹 Step-by-Step Guide Image Section -->
+<div class="steps-image-wrapper">
+
+  <h2 class="steps-image-heading">
+    📝 Step-by-Step Guide
+  </h2>
+
+  <div class="steps-image-box">
+    <img src="steps.png"
+         alt="Digital Detox Step Guide"
+         class="steps-guide-img">
+  </div>
+
+<!-- ================= SAFETY PRACTICES ================= -->
+
+<div class="card" style="
+  margin-top:40px;
+  padding:30px;
+  border-radius:20px;
+  background: linear-gradient(135deg, #4e73df, #1cc88a);
+  color:white;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: 0.4s ease;
+">
+
+<h3 style="text-align:center; font-size:26px; margin-bottom:20px;">
+  <i class="fas fa-shield-alt"></i> Safety Practices
+</h3>
+
+<ul style="line-height:2; list-style:none; padding:0; font-size:16px;">
+
+<li style="margin-bottom:12px;">
+  <i class="fas fa-user-shield" style="margin-right:10px;"></i>
+  Use privacy settings on social media.
+</li>
+
+<li style="margin-bottom:12px;">
+  <i class="fas fa-lock" style="margin-right:10px;"></i>
+  Avoid sharing personal information online.
+</li>
+
+<li style="margin-bottom:12px;">
+  <i class="fas fa-eye" style="margin-right:10px;"></i>
+  Take regular breaks to avoid eye strain.
+</li>
+
+<li style="margin-bottom:12px;">
+  <i class="fas fa-book" style="margin-right:10px;"></i>
+  Balance online learning with offline study.
+</li>
+
+<li>
+  <i class="fas fa-heart" style="margin-right:10px;"></i>
+  Seek help if digital addiction affects health or studies.
+</li>
+
+</ul>
+</div>
+
+<!-- Hover Effect -->
+<style>
+.card:hover{
+  transform: scale(1.03);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+}
+</style>
+<!-- ================= CASE STUDY ================= -->
+<!-- Real-Life Stories / Case Study -->
+<div class="card" style="margin-top:30px;">
+
+<h3>Real-Life Stories / Case Study</h3>
+
+<div style="margin-top:15px; text-align:center;">
+
+<a href="https://www.youtube.com/watch?v=y4AvlAUYWEM" target="_blank">
+
+<img src="https://img.youtube.com/vi/y4AvlAUYWEM/hqdefault.jpg"
+alt="Testing Five Teens After a 10-Day Digital Detox"
+style="width:100%; max-width:800px; border-radius:12px;">
+
+</a>
+
+<p style="margin-top:10px; font-weight:600;">
+Case Study: Testing Five Teens After a 10-Day Digital Detox
+</p>
+
+</div>
+
+<div style="margin-top:20px; text-align:justify; line-height:1.8;">
+
+<strong>CASE STUDY:</strong>  
+This conversation-based video presents the experience of five teenagers who participated in a 10-day digital detox challenge. The students voluntarily gave up their smartphones and social media platforms to observe how excessive digital usage was affecting their daily lives.
+
+Initially, the teens reported feelings of boredom, anxiety, and discomfort without their devices. However, as the days progressed, they began engaging more in face-to-face conversations, outdoor activities, reading, and spending quality time with family members.
+
+By the end of the detox period, noticeable improvements were observed in their focus levels, sleep quality, emotional stability, and social interaction skills. The participants reflected on how constant notifications and social media scrolling had previously distracted them from academics and real-life experiences.
+
+This case study highlights the importance of digital balance and demonstrates how structured digital detox practices can positively influence students' mental well-being and academic performance.
+
+</div>
+
+</div>
+</section>
+<section id="survey" class="pop-section">
+<h2 data-aos="fade-up">Digital Detox Survey & Feedback</h2>
+
+<div class="grid">
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-edit icon"></i>
+        <h3>Student Admission Survey</h3>
+
+        <iframe 
+            src="https://docs.google.com/forms/d/e/1FAIpQLSdPAXh2kE2prUEAvdDJmWcTjUesYwouxRwbj5EG4cVIql6Y3w/viewform?usp=header"
+            width="100%" 
+            height="600" 
+            style="border:none; border-radius:12px;">
+        </iframe>
+    </div>
+
+
+    <!-- Quick Polls Section -->
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+      <i class="fas fa-poll icon"></i>
+      <h3>Quick Digital Detox Polls</h3>
+      <p>Share your habits and experiences with screen time and digital breaks.</p>
+
+      <div id="quickPolls"></div>
+
+      <button onclick="showPollSummary()" 
+        style="margin-top:10px; padding:8px 15px; border:none; border-radius:8px; background:#1976d2; color:white; cursor:pointer;">
+        Show Final Summary
+      </button>
+
+      <div id="pollSummary" style="margin-top:15px; font-weight:bold;"></div>
+    </div>
+
+<script>
+  // Quick Poll Questions (Digital Detox)
+  const pollQuestions = [
+    "Do you actively limit your daily screen time?",
+    "Do you take regular breaks from phones/computers?",
+    "Do you feel less stressed on digital detox days?",
+    "Do you follow device-free zones at home?",
+    "Do you engage in offline hobbies regularly?",
+    "Do social media breaks improve your mood?",
+    "Do you feel more focused after digital detox?",
+    "Do you track your screen time usage?",
+    "Do you encourage friends/family to reduce screen time?",
+    "Do you sleep better when avoiding devices before bed?"
+  ];
+
+  // Initialize votes
+  const pollVotes = [];
+  for (let i = 0; i < pollQuestions.length; i++) pollVotes[i] = { yes: 0, no: 0 };
+
+  // Display questions
+  const pollDiv = document.getElementById("quickPolls");
+  pollQuestions.forEach((q, index) => {
+    pollDiv.innerHTML += `
+      <p><b>Q${index + 1}. ${q}</b></p>
+      <button onclick="castVote(${index}, 'yes')" style="margin-right:5px; padding:5px 10px; border:none; border-radius:5px; background:#4caf50; color:white; cursor:pointer;">Yes</button>
+      <button onclick="castVote(${index}, 'no')" style="margin-right:5px; padding:5px 10px; border:none; border-radius:5px; background:#f44336; color:white; cursor:pointer;">No</button>
+      <p id="pollResult${index}">Yes: 0 | No: 0</p>
+    `;
+  });
+
+  // Vote function
+  function castVote(qIndex, choice) {
+    if (choice === "yes") pollVotes[qIndex].yes++;
+    else pollVotes[qIndex].no++;
+    document.getElementById(`pollResult${qIndex}`).innerHTML = `Yes: ${pollVotes[qIndex].yes} | No: ${pollVotes[qIndex].no}`;
+  }
+
+  // Show final summary
+  function showPollSummary() {
+    let totalYes = 0;
+    let totalNo = 0;
+    pollVotes.forEach(v => { totalYes += v.yes; totalNo += v.no; });
+    document.getElementById("pollSummary").innerHTML = `<p><b>Total Yes Votes:</b> ${totalYes}</p>
+                                                        <p><b>Total No Votes:</b> ${totalNo}</p>`;
+  }
+</script>
+
+</div>
+</section>
+<section id="media" style="padding:50px 20px; text-align:center;">
+
+  <!-- Heading -->
+  <div style="margin-bottom:30px;">
+    <h2 style="font-size:32px;">🌿 Media Gallery – Digital Detox</h2>
+    <p>Real insights on unplugging, screen breaks & mindful living 📷</p>
+  </div>
+
+  <!-- Image Gallery -->
+  <div class="gallery" style="display:flex; flex-wrap:wrap; gap:25px; justify-content:center;">
+
+    <div style="width:30%; max-width:300px;">
+      <img src="https://th.bing.com/th/id/OIP.K8ypChCsowjqnBURJEKUJwHaCe?w=336&h=116"
+      style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+    </div>
+
+    <div style="width:30%; max-width:300px;">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.fDqv3TKefXmQ_hoEBqZLQQHaE7?pid=Api&P=0&h=180"
+      style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+    </div>
+
+    <div style="width:30%; max-width:300px;">
+      <img src="https://www.psychologs.com/wp-content/uploads/2023/09/What-Is-Digital-Detox-Lets-Understand-Its-Importance-1024x553.jpg"
+      style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+    </div>
+
+    <div style="width:30%; max-width:300px;">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.-E8mm9i4Avy_EWQvN5SIdwHaE8"
+      style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+    </div>
+
+    <div style="width:30%; max-width:300px;">
+      <img src="https://fit2b.us/wp-content/uploads/2020/11/home-workout-practice-sports-activities-during-stay-at-home-order-young-woman-doing-her-yoga-practice_t20_rLjQAg-1024x683.jpg"
+      style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+    </div>
+
+    <div style="width:30%; max-width:300px;">
+      <img src="https://assets-global.website-files.com/620e4101b2ce12a1a6bff0e8/65e878e322133a73c7d22ae6_Digital%20Detox-Header.webp"
+      style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+    </div>
+
+  </div>
+
+<!-- AWARENESS POSTERS -->
+<div class="poster-section">
+
+  <h2 class="main-heading">Awareness Project</h2>
+
+  <div class="slider-container">
+
+    <button class="arrow left" onclick="prevSlide()">❮</button>
+
+    <div class="slider">
+      <div class="slides" id="slides">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.2vT6by46gwnYcWjgF3JfiwHaEL?pid=Api&P=0&h=180">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.SMqna7ak0vnYK7fTTGz9ngHaEq?pid=Api&P=0&h=180">
+        <img src="test.png">
+        <img src="https://i.ytimg.com/vi/zwHkoRlu99g/maxresdefault.jpg">
+        <img src="poster4.png">
+        <img src="https://assumptioncollege.edu.in/images/activities/cover_image62.jpg">
+      </div>
+    </div>
+
+    <button class="arrow right" onclick="nextSlide()">❯</button>
+
+  </div>
+
+<div class="video-section">
+  <h2>Videos</h2>
+
+  <div class="video-grid">
+<a href="https://youtu.be/lZ6Z5ciFjw0" target="_blank" class="video-card">
+    <img src="https://img.youtube.com/vi/lZ6Z5ciFjw0/maxresdefault.jpg">
+    <div class="play-btn"></div>
+  </a>
+
+
+    <a href="https://youtu.be/EVf2Y6ZU28g" target="_blank" class="video-card">
+      <img src="https://img.youtube.com/vi/EVf2Y6ZU28g/hqdefault.jpg">
+      <div class="play-btn"></div>
+    </a>
+
+    <a href="https://youtu.be/6qvK54mHYl4" target="_blank" class="video-card">
+      <img src="https://img.youtube.com/vi/6qvK54mHYl4/hqdefault.jpg">
+      <div class="play-btn"></div>
+    </a>
+
+  </div>
+</div>
+</section>
+<!-- DIGITAL DETOX FAQ SECTION -->
+<section id="chatbot" class="pop-section">  <div class="faq-box">
+    <h2>🌿 Digital Detox FAQs</h2>
+
+    <div class="faq-item">
+      <h4>1. What does Digital Detox improve?</h4>
+      <p>Wellbeing</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>2. What does detox control?</h4>
+      <p>Addiction</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>3. Detox reduces digital?</h4>
+      <p>Overload</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>4. Detox increases real-life?</h4>
+      <p>Interaction</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>5. Detox supports mental?</h4>
+      <p>Clarity</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>6. Detox encourages outdoor?</h4>
+      <p>Activities</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>7. Detox improves eye?</h4>
+      <p>Health</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>8. Detox reduces online?</h4>
+      <p>Dependence</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>9. Detox builds self?</h4>
+      <p>Discipline</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>10. How to start Digital Detox?</h4>
+      <p>Limit screen time daily</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FLOATING BUTTON -->
+<button class="chat-btn" onclick="toggleChat()">
+  🌿 Detox Bot
+</button>
+
+<!-- CHAT WINDOW -->
+<div id="chatBox" class="chat-box">
+
+  <p class="chat-title">🌿 Digital Detox Assistant</p>
+
+  <div id="chatArea" class="chat-area">
+    <p><b>Bot:</b> Hi! Ask me about screen time, stress, sleep, addiction or mental health.</p>
+  </div>
+
+  <input type="text" 
+         id="userMsg" 
+         placeholder="Type your question..." 
+         class="chat-input"
+         onkeypress="if(event.key==='Enter') sendMsg()">
+
+  <button onclick="sendMsg()" class="send-btn">
+    Send
+  </button>
+
+</div>
+
+<script>
+function toggleChat() {
+  const chat = document.getElementById("chatBox");
+  chat.style.display = (chat.style.display === "block") ? "none" : "block";
+}
+
+function sendMsg() {
+  const input = document.getElementById("userMsg");
+  const msg = input.value.trim();
+  if (msg === "") return;
+
+  const lowerMsg = msg.toLowerCase();
+  const chatArea = document.getElementById("chatArea");
+
+  chatArea.innerHTML += `<p><b>You:</b> ${msg}</p>`;
+
+  let reply = "Digital detox helps improve balance and wellbeing.";
+
+  if (lowerMsg.includes("screen")) {
+    reply = "Reducing screen time improves focus and eye health.";
+  } 
+  else if (lowerMsg.includes("stress")) {
+    reply = "Digital detox reduces stress caused by constant notifications.";
+  } 
+  else if (lowerMsg.includes("sleep")) {
+    reply = "Avoiding screens before bed improves sleep quality.";
+  } 
+  else if (lowerMsg.includes("addiction")) {
+    reply = "Taking regular breaks helps control digital addiction.";
+  } 
+  else if (lowerMsg.includes("mental")) {
+    reply = "Digital detox supports better mental clarity and emotional health.";
+  }
+  else if (lowerMsg.includes("benefits")) {
+    reply = "Benefits include better focus, improved sleep, and reduced anxiety.";
+  }
+  else if (lowerMsg.includes("how")) {
+    reply = "Start by limiting screen time and setting no-phone hours daily.";
+  }
+  else if (lowerMsg.includes("focus")) {
+    reply = "Digital detox improves concentration and productivity.";
+  }
+  else {
+    reply = "Please ask about screen time, stress, sleep, addiction, focus or benefits.";
+  }
+
+  chatArea.innerHTML += `<p><b>Bot:</b> ${reply}</p>`;
+  chatArea.scrollTop = chatArea.scrollHeight;
+
+  input.value = "";
+}
+</script>
+
+<!-- 7. COMMUNITY FORUM / DISCUSSION -->
+<section id="forum" class="pop-section">
+<h2>
+🌿 Digital Detox Community Forum
+</h2>
+
+<div style="max-width:1000px; margin:auto;">
+
+    <div style="
+        background:#ffffff;
+        padding:40px;
+        border-radius:18px;
+        box-shadow:0 15px 40px rgba(0,0,0,0.08);
+        transition:0.4s ease;">
+        
+        <h3 style="margin-bottom:15px;">💬 Share Your Detox Journey</h3>
+
+        <p style="line-height:1.8; color:#555;">
+            Join our Digital Detox community to share your experiences, 
+            discuss screen-time challenges, and learn healthy digital habits 
+            from fellow students. Ask questions, exchange productivity tips, 
+            and support each other in building mindful technology use.
+        </p>
+
+        <!-- Embedded Blog / Discussion Page -->
+        <div style="margin-top:25px;">
+            <iframe 
+                src="https://esakkiyammalcepdigital.blogspot.com/2026/02/digital-detox-awareness-program-on.html"
+                width="100%" 
+                height="500px"
+                style="
+                border-radius:15px; 
+                border:1px solid #e0e0e0; 
+                box-shadow:0 12px 30px rgba(0,0,0,0.08);">
+            </iframe>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- 8. DIGITAL DETOX RESOURCES -->
+<section id="resources" class="pop-section">  <h2 style="text-align:center; font-size:32px; margin-bottom:60px; font-weight:700;">
+    🌿 Digital Detox Resources & Support
+  </h2>
+
+  <div style="max-width:1000px; margin:auto; display:flex; flex-direction:column; gap:40px;">
+
+    <!-- Digital Wellbeing -->
+    <div class="res-card green-border">
+      <h3>📱 Digital Well-Being Tools</h3>
+      <p>
+        Monitor screen time, reduce distractions, and build healthy digital habits using these tools.
+      </p>
+      <ul>
+        <li><a href="https://wellbeing.google/" target="_blank" class="res-link">Google Digital Wellbeing</a></li>
+        <li><a href="https://support.apple.com/en-in/HT208982" target="_blank" class="res-link">Apple Screen Time</a></li>
+        <li><a href="https://www.forestapp.cc/" target="_blank" class="res-link">Forest Focus App</a></li>
+      </ul>
+    </div>
+
+    <!-- Digital Safety -->
+    <div class="res-card red-border">
+      <h3>🔐 Digital Safety & Awareness</h3>
+      <p>
+        Promote safe and responsible online behavior through verified national platforms.
+      </p>
+      <ul>
+        <li><a href="https://cybercrime.gov.in/" target="_blank" class="res-link">National Cyber Crime Portal (India)</a></li>
+        <li><a href="https://www.meity.gov.in/" target="_blank" class="res-link">Ministry of Electronics & IT</a></li>
+        <li><a href="https://www.unicef.org/end-violence/how-talk-your-children-about-digital-safety" target="_blank" class="res-link">UNICEF Digital Safety Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Mental Health -->
+    <div class="res-card blue-border">
+      <h3>🧠 Mental Health & Support</h3>
+      <p>
+        Seek professional guidance if digital addiction affects sleep, stress levels, or emotional well-being.
+      </p>
+      <ul>
+        <li><a href="tel:1098" class="res-link">Child Helpline: 1098</a></li>
+        <li><a href="https://www.mohfw.gov.in/" target="_blank" class="res-link">Ministry of Health & Family Welfare</a></li>
+        <li><a href="https://www.who.int/teams/mental-health-and-substance-use" target="_blank" class="res-link">WHO Mental Health Resources</a></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+#resources h2{
+  text-align:center !important;
+  font-size:36px !important;
+  font-weight:800 !important;
+  margin-bottom:60px !important;
+
+  color:#0d47a1 !important;   /* Strong deep blue */
+  text-shadow: 0 0 10px rgba(13,71,161,0.3);
+}
+/* Card Base Style */
+.res-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(10px);
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:all 0.4s ease;
+}
+
+.res-card h3{
+  margin-bottom:12px;
+  font-size:20px;
+}
+
+.res-card p{
+  color:#555;
+  line-height:1.7;
+}
+
+.res-card ul{
+  margin-top:15px;
+  line-height:2;
+}
+
+/* Hover Animation */
+.res-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 18px 40px rgba(0,0,0,0.15);
+}
+
+/* Border Themes */
+.green-border{ border-left:6px solid #2e7d32; }
+.red-border{ border-left:6px solid #c62828; }
+.blue-border{ border-left:6px solid #1565c0; }
+
+/* Link Style */
+.res-link{
+  text-decoration:none;
+  color:#1976d2;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.res-link:hover{
+  color:#0d47a1;
+  padding-left:6px;
+}
+
+</style>
+<section id="contact">
+  <div class="card" style="max-width:500px; margin:0 auto; text-align:center; padding:30px;">
+    <h2>Indu Esakkidas</h2>
+
+    <img src="indu.jpeg" alt="Indu Esakkidas" 
+         style="width:150px; height:150px; border-radius:50%; object-fit:cover; margin:20px auto; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+
+    
+    <!-- CONTACT + QR SIDE BY SIDE -->
+    <div style="display:flex; align-items:flex-start; justify-content:center; gap:10px; margin-top:20px;">
+
+      <!-- LEFT CONTACT INFO -->
+      <div style="text-align:left; font-size:17px; line-height:1.5;">
+
+        <p><i class="fas fa-envelope" style="margin-right:8px;color:#1A73E8;"></i>
+        <a href="mailto:esakkiyammal116@gmail.com" >esakkiyammal116@gmail.com</a></p>
+
+        <p><i class="fab fa-instagram" style="margin-right:8px;color:#E1306C;"></i>
+        <a href="https://instagram.com/inu_2125" target="_blank";>@inu_2125</a></p>
+
+        <p><i class="fab fa-snapchat" style="margin-right:8px;color:#FFFC00;"></i>
+        <a href="https://snapchat.com/add/indu_evil" target="_blank;" >@indu_evil</a></p>
+
+        <p><i class="fab fa-whatsapp" style="margin-right:8px;color:#25D366;"></i>
+        <a href="https://wa.me/8850891908" target="_blank";>+91 8850891908</a></p>
+
+        <p><i class="fas fa-map-marker-alt" style="margin-right:8px;color:#FF5733;"></i>
+        Bhiwandi, Thane 421302</p>
+
+      </div>
+
+      <!-- RIGHT QR -->
+<div style="text-align:center;">
+  
+  <h4 style="margin-bottom:8px; color:#1a237e; letter-spacing:1px;">
+    "SCAN ME"
+  </h4>
+
+  <img src="qr.jpeg"
+       style="width:160px;height:160px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+</div>
+
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+    &copy; 2026 Digital Detox. All rights reserved.
+</footer>
+
+
+<!-- AOS Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({duration:1000, once:true});
+
+// NAV CLICK FUNCTIONALITY
+const navLinks = document.querySelectorAll('nav a');
+const sections = document.querySelectorAll('section');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+
+    navLinks.forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+
+    sections.forEach(sec => {
+      sec.classList.remove('active');
+    });
+
+    const targetId = link.getAttribute('data-target');
+    const targetSection = document.getElementById(targetId);
+
+    void targetSection.offsetWidth; // animation restart
+
+    targetSection.classList.add('active');
+  });
+});
+</script>
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const totalSlides = document.querySelectorAll(".slides img").length;
+
+function nextSlide() {
+  index++;
+  if (index >= totalSlides) index = 0;
+  updateSlide();
+}
+
+function prevSlide() {
+  index--;
+  if (index < 0) index = totalSlides - 1;
+  updateSlide();
+}
+
+function updateSlide() {
+  slides.style.transform = "translateX(" + (-500 * index) + "px)";
+}
+</script>
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll() {
+  const triggerBottom = window.innerHeight * 0.85;
+
+  reveals.forEach((block, index) => {
+    const blockTop = block.getBoundingClientRect().top;
+
+    if(blockTop < triggerBottom) {
+      setTimeout(() => {
+        block.classList.add('active');
+      }, index * 400); // one by one delay
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+</script>
+<script>
+const devices = document.querySelectorAll('.device');
+
+document.addEventListener('mousemove', (e) => {
+  let x = (window.innerWidth / 2 - e.pageX) / 50;
+  let y = (window.innerHeight / 2 - e.pageY) / 50;
+
+  devices.forEach(device => {
+    device.style.transform = `translate(${x}px, ${y}px)`;
+  });
+});
+</script>
+  <!-- unga full website content ellam inga irukum -->
+
+  <script>
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      sections.forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      const targetId = link.getAttribute('data-target');
+      const targetSection = document.getElementById(targetId);
+
+      void targetSection.offsetWidth;
+
+      targetSection.classList.add('active');
+    });
+  });
+  </script>
+
+</body>
+</html>
